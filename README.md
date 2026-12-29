@@ -23,6 +23,10 @@ These are synthetic test accounts.
 - `lib/store.ts`: in-memory seed data and deterministic simulator. Restarting resets it.
 - TanStack Query holds server state; TanStack Table renders server-sorted, server-paginated rows.
 
+## Component architecture
+
+See [Component Architecture Guide](./docs/COMPONENT_ARCHITECTURE.md) for a detailed explanation of every major component, state flow, API integration, live synchronization, and component interaction.
+
 ## Synchronization
 
 The client polls the event feed every 2 s. Each event has an ID, entity ID, sequence number and changes.
