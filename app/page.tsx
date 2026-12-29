@@ -124,7 +124,8 @@ export default function Dashboard() {
                 <DropdownMenu.Content
                   align="end"
                   sideOffset={8}
-                  className="radix-content z-50 min-w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10"
+                  collisionPadding={16}
+                  className="radix-popover z-50 min-w-52 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl shadow-slate-900/10"
                 >
                   <DropdownMenu.Label className="px-2 py-2 text-xs text-slate-400">
                     {me.data?.name ?? "Operations account"}

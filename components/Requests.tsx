@@ -172,7 +172,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
             />
           </div>
           <Select.Root
-            value={status}
+            value={status || "all"}
             onValueChange={(value) => {
               setStatus(value === "all" ? "" : value);
               setPage(1);
@@ -190,8 +190,11 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
             <Select.Portal>
               <Select.Content
                 position="popper"
+                align="start"
+                side="bottom"
                 sideOffset={6}
-                className="radix-content z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl shadow-slate-900/10"
+                collisionPadding={16}
+                className="radix-popover z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl shadow-slate-900/10"
               >
                 <Select.Viewport>
                   {[

@@ -59,6 +59,13 @@ body {
 .radix-content {
   animation: contentShow 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+.radix-popover {
+  transform-origin: var(
+    --radix-dropdown-menu-content-transform-origin,
+    var(--radix-select-content-transform-origin)
+  );
+  animation: popoverShow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
 @keyframes overlayShow {
   from {
     opacity: 0;
@@ -75,6 +82,16 @@ body {
   to {
     opacity: 1;
     transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes popoverShow {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
