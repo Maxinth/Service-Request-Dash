@@ -189,7 +189,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
           >
             <Select.Trigger
               aria-label="Filter by status"
-              className="field flex h-10 min-w-44 items-center justify-between px-3"
+              className="field flex h-10 min-w-44 items-center justify-between px-3 border-transparent shadow-none focus:border-transparent focus:ring-0 data-[state=open]:border-transparent data-[state=open]:ring-0"
             >
               <Select.Value placeholder="All statuses" />
               <Select.Icon>
@@ -203,7 +203,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                 side="bottom"
                 sideOffset={6}
                 collisionPadding={16}
-                className="radix-popover z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl shadow-slate-900/10"
+                className="radix-popover z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border-0 bg-white p-1 shadow-xl shadow-slate-900/10"
               >
                 <Select.Viewport>
                   {[
@@ -216,7 +216,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                     <Select.Item
                       key={item.value}
                       value={item.value}
-                      className="relative flex cursor-pointer items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none data-[highlighted]:bg-slate-50"
+                      className="relative flex cursor-pointer items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none border-0 data-[highlighted]:border-0 data-[highlighted]:bg-slate-50"
                     >
                       <Select.ItemIndicator className="absolute left-2">
                         <Check className="h-4 w-4 text-indigo-600" />
