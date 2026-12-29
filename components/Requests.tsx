@@ -78,7 +78,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
     sort: sorting[0]?.id ?? "createdAt",
     dir: sorting[0]?.desc === false ? "asc" : "desc",
   }).toString();
-  const { data, isPending, isError, refetch } = useQuery({
+  const { data, isPending, isFetching, isError, refetch } = useQuery({
     queryKey: ["requests", params],
     queryFn: () => api<RequestPage>(`/requests?${params}`),
     placeholderData: keepPreviousData,
@@ -339,17 +339,25 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
               <div className="flex gap-2">
                 <button
                   aria-label="Previous page"
-                  className="icon-btn border border-slate-200"
-                  disabled={page <= 1}
-                  onClick={() => setPage((data.page ?? page) - 1)}
+                  className="icon-btn border border-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={
+                    isFetching || data.page <= 1 || data.items.length === 0
+                  }
+                  onClick={() =>
+                    setPage((currentPage) => Math.max(1, currentPage - 1))
+                  }
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
                 <button
                   aria-label="Next page"
-                  className="icon-btn border border-slate-200"
-                  disabled={(data.page ?? 1) >= pages}
-                  onClick={() => setPage((data.page ?? page) + 1)}
+                  className="icon-btn border border-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={
+                    isFetching || data.page >= pages || data.items.length === 0
+                  }
+                  onClick={() =>
+                    setPage((currentPage) => Math.min(pages, currentPage + 1))
+                  }
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>

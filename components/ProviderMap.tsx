@@ -7,6 +7,11 @@ import { isStale } from "../lib/sync";
 import type { Provider } from "../lib/types";
 
 const COLORS = { available: "#10b981", busy: "#f59e0b", offline: "#94a3b8" };
+const STATUS_STYLES = {
+  available: "bg-emerald-50 text-emerald-700 ring-emerald-600/10",
+  busy: "bg-amber-50 text-amber-700 ring-amber-600/10",
+  offline: "bg-slate-100 text-slate-600 ring-slate-500/10",
+};
 const clamp = (n: number) => Math.min(96, Math.max(4, n));
 
 export default function ProviderMap() {
@@ -127,7 +132,9 @@ export default function ProviderMap() {
                     <p className="truncate text-sm font-semibold text-slate-800">
                       {p.name || p.id}
                     </p>
-                    <span className="text-xs capitalize text-slate-500">
+                    <span
+                      className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${STATUS_STYLES[p.status]}`}
+                    >
                       {p.status}
                     </span>
                   </div>
