@@ -1,4 +1,4 @@
-import { ACCOUNTS, TTL_SECONDS, createSession, endSession, fail, getUser, sameOrigin } from "../../../../lib/auth";
+import { ACCOUNTS, TTL_SECONDS, createSignedSession, endSession, fail, getUser, sameOrigin } from "../../../../lib/auth";
 
 type Ctx = { params: Promise<{ action: string }> };
 const cookie = (value: string, maxAge: number) =>
@@ -20,5 +20,5 @@ export async function POST(req: Request, { params }: Ctx) {
   const body = await req.json().catch(() => null);
   const account = ACCOUNTS[body?.email];
   if (!account || account.password !== body.password) return fail(401, "Wrong email or password");
-  return Response.json({ name: account.name, role: account.role }, { headers: { "Set-Cookie": cookie(createSession(account), TTL_SECONDS) } });
+  return Response.json({ name: account.name, role: account.role }, { headers: { "Set-Cookie": cookie(createSignedSession(account), TTL_SECONDS) } });
 }
