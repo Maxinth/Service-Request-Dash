@@ -48,7 +48,8 @@ Production:
 - Polling stands in for WebSockets. The simulator advances when the API is read.
 - REQ-1001 to REQ-1008 are never changed by the simulator.
 - The map is a plain coordinate view with a fixed bounding area.
-- Search is not debounced. No component tests; list error recovery is covered in the browser test.
+- Table search is debounced by 300 ms, so typing does not trigger a request for every keystroke.
+- No component tests; list error recovery and search debounce are covered in the browser test.
 
 ## AI assistance
 

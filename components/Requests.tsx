@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Select from "@radix-ui/react-select";
 import {
   Check,
@@ -32,6 +32,8 @@ const time = (v: unknown) =>
     hour: "numeric",
     minute: "2-digit",
   });
+
+const SEARCH_DEBOUNCE_MS = 300;
 
 const columns: ColumnDef<ServiceRequest>[] = [
   { accessorKey: "id", header: "Request" },
@@ -66,13 +68,22 @@ const columns: ColumnDef<ServiceRequest>[] = [
 
 export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const [sorting, setSorting] = useState<SortingState>([
     { id: "createdAt", desc: true },
   ]);
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(search);
+      setPage(1);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timeout);
+  }, [search]);
+
   const params = new URLSearchParams({
-    search,
+    search: debouncedSearch,
     status,
     page: String(page),
     sort: sorting[0]?.id ?? "createdAt",
@@ -163,7 +174,6 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
-                setPage(1);
               }}
             />
             {search && (
@@ -172,7 +182,6 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                 aria-label="Clear search"
                 onClick={() => {
                   setSearch("");
-                  setPage(1);
                 }}
                 className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
               >
@@ -290,24 +299,19 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                   {table.getRowModel().rows.map((row) => (
                     <tr
                       key={row.id}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Open request ${row.original.id}`}
-                      onClick={() => onOpen(row.original.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          onOpen(row.original.id);
-                        }
-                      }}
-                      className="cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50/70 focus:bg-slate-50 focus:outline-none"
+                      className="border-b border-slate-100 last:border-0"
                     >
                       {row.getVisibleCells().map((c) => (
                         <td key={c.id} className="px-4 py-3.5 text-slate-600">
                           {c.column.id === "id" ? (
-                            <span className="font-semibold text-indigo-600">
+                            <button
+                              type="button"
+                              aria-label={`Open request ${row.original.id}`}
+                              onClick={() => onOpen(row.original.id)}
+                              className="rounded-sm font-semibold text-indigo-600 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+                            >
                               {row.original.id}
-                            </span>
+                            </button>
                           ) : (
                             flexRender(c.column.columnDef.cell, c.getContext())
                           )}
