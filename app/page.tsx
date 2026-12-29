@@ -6,7 +6,6 @@ import {
   ChevronDown,
   LayoutDashboard,
   LogOut,
-  Settings,
   UserRound,
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
@@ -39,7 +38,7 @@ export default function Dashboard() {
           </div>
           <div>
             <p className="text-sm font-semibold leading-tight text-slate-950">
-              Relay
+              80j
             </p>
             <p className="text-xs text-slate-400">Operations</p>
           </div>
@@ -131,10 +130,7 @@ export default function Dashboard() {
                     {me.data?.name ?? "Operations account"}
                   </DropdownMenu.Label>
                   <DropdownMenu.Separator className="my-1 h-px bg-slate-100" />
-                  <DropdownMenu.Item className="flex cursor-default items-center gap-2 rounded-lg px-2 py-2 text-sm text-slate-700 outline-none data-[highlighted]:bg-slate-50">
-                    <Settings className="h-4 w-4 text-slate-400" /> Account
-                    settings
-                  </DropdownMenu.Item>
+
                   <DropdownMenu.Item
                     onSelect={signOut}
                     className="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm text-red-600 outline-none data-[highlighted]:bg-red-50"

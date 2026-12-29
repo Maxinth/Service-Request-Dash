@@ -164,7 +164,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
             <input
               aria-label="Search requests"
               placeholder="Search ID, customer or provider"
-              className="field h-10 w-full pl-11 pr-10"
+              className="field h-10 w-full pl-11 pr-10 text-center"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
@@ -221,7 +221,7 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                     <Select.Item
                       key={item.value}
                       value={item.value}
-                      className="relative flex cursor-default items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none data-[highlighted]:bg-slate-50"
+                      className="relative flex cursor-pointer items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none data-[highlighted]:bg-slate-50"
                     >
                       <Select.ItemIndicator className="absolute left-2">
                         <Check className="h-4 w-4 text-indigo-600" />

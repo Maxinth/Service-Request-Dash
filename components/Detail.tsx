@@ -191,7 +191,7 @@ export default function Detail({
                       Keep request
                     </button>
                     <button
-                      className="btn border-red-200 bg-red-600 text-white hover:border-red-700 hover:bg-red-700"
+                      className="btn border-red-200 bg-red-600 text-white hover:border-red-700 hover:text-white hover:bg-red-700"
                       disabled={cancel.isPending}
                       onClick={() => cancel.mutate()}
                     >

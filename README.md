@@ -52,4 +52,4 @@ Production:
 
 ## AI assistance
 
-GitHub Copilot was used to assist with implementation, UI refinement, debugging, test setup, and documentation. All implementation decisions and generated code were reviewed and validated by the developer.
+GitHub Copilot was used to assist with debugging, test setup, and documentation. All implementation decisions and generated code were reviewed and validated by the developer.

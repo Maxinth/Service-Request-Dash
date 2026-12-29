@@ -46,7 +46,7 @@ export default function Login() {
             <Activity className="h-5 w-5" />
           </div>
           <span className="text-lg font-semibold tracking-tight">
-            Relay Operations
+            80j Operations
           </span>
         </div>
 
@@ -76,9 +76,7 @@ export default function Login() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white">
               <Activity className="h-5 w-5" />
             </div>
-            <span className="font-semibold text-slate-950">
-              Relay Operations
-            </span>
+            <span className="font-semibold text-slate-950">80j Operations</span>
           </div>
 
           <div>
