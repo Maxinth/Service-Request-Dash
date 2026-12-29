@@ -5,6 +5,7 @@ import { AlertTriangle, MapPin, UserRound, X } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../lib/client";
 import type { ServiceRequest } from "../lib/types";
+import { STATUS_STYLES } from "../lib/status";
 
 export default function Detail({
   id,
@@ -92,9 +93,11 @@ export default function Detail({
                   </div>
                   <div className="rounded-xl border border-slate-200 p-4">
                     <p className="text-xs font-medium text-slate-400">Status</p>
-                    <p className="mt-2 text-sm font-semibold capitalize text-slate-800">
+                    <span
+                      className={`mt-2 inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${STATUS_STYLES[r.status]}`}
+                    >
                       {r.status}
-                    </p>
+                    </span>
                   </div>
                 </div>
 

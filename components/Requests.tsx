@@ -23,6 +23,7 @@ import {
 } from "@tanstack/react-table";
 import { api } from "../lib/client";
 import { STATUSES, type RequestPage, type ServiceRequest } from "../lib/types";
+import { STATUS_STYLES } from "../lib/status";
 
 const time = (v: unknown) =>
   new Date(String(v)).toLocaleString([], {
@@ -31,12 +32,6 @@ const time = (v: unknown) =>
     hour: "numeric",
     minute: "2-digit",
   });
-const statusStyles: Record<string, string> = {
-  pending: "bg-amber-50 text-amber-700 ring-amber-600/10",
-  accepted: "bg-indigo-50 text-indigo-700 ring-indigo-600/10",
-  completed: "bg-emerald-50 text-emerald-700 ring-emerald-600/10",
-  cancelled: "bg-slate-100 text-slate-600 ring-slate-500/10",
-};
 
 const columns: ColumnDef<ServiceRequest>[] = [
   { accessorKey: "id", header: "Request" },
@@ -51,7 +46,7 @@ const columns: ColumnDef<ServiceRequest>[] = [
     header: "Status",
     cell: (c) => (
       <span
-        className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${statusStyles[String(c.getValue())]}`}
+        className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${STATUS_STYLES[c.getValue<ServiceRequest["status"]>()]}`}
       >
         {String(c.getValue())}
       </span>
@@ -295,17 +290,24 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
                   {table.getRowModel().rows.map((row) => (
                     <tr
                       key={row.id}
-                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open request ${row.original.id}`}
+                      onClick={() => onOpen(row.original.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                          event.preventDefault();
+                          onOpen(row.original.id);
+                        }
+                      }}
+                      className="cursor-pointer border-b border-slate-100 last:border-0 hover:bg-slate-50/70 focus:bg-slate-50 focus:outline-none"
                     >
                       {row.getVisibleCells().map((c) => (
                         <td key={c.id} className="px-4 py-3.5 text-slate-600">
                           {c.column.id === "id" ? (
-                            <button
-                              className="font-semibold text-indigo-600 hover:text-indigo-800"
-                              onClick={() => onOpen(row.original.id)}
-                            >
+                            <span className="font-semibold text-indigo-600">
                               {row.original.id}
-                            </button>
+                            </span>
                           ) : (
                             flexRender(c.column.columnDef.cell, c.getContext())
                           )}

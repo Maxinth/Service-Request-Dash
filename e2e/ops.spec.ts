@@ -24,7 +24,7 @@ test("admin recovers from a list error, then cancels a request", async ({
   broken = false;
   await page.getByRole("button", { name: "Retry" }).click();
   await page.getByLabel("Search requests").fill("REQ-1001");
-  await page.getByRole("button", { name: "REQ-1001" }).click();
+  await page.getByRole("button", { name: "Open request REQ-1001" }).click();
   await page.getByRole("button", { name: "Cancel request" }).click();
   await page.getByRole("button", { name: "Confirm cancellation" }).click();
   await expect(
