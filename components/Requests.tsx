@@ -11,6 +11,7 @@ import {
   Search,
   SlidersHorizontal,
   UserX,
+  X,
 } from "lucide-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
@@ -158,18 +159,31 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
 
       <div className="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-slate-100 p-3 sm:flex-row">
-          <div className="relative grow">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <div className="relative min-w-0 grow">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               aria-label="Search requests"
               placeholder="Search ID, customer or provider"
-              className="field h-10 w-full pl-9"
+              className="field h-10 w-full pl-11 pr-10"
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
                 setPage(1);
               }}
             />
+            {search && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => {
+                  setSearch("");
+                  setPage(1);
+                }}
+                className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
           </div>
           <Select.Root
             value={status || "all"}
