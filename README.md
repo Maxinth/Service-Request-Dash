@@ -49,3 +49,7 @@ Production:
 - REQ-1001 to REQ-1008 are never changed by the simulator.
 - The map is a plain coordinate view with a fixed bounding area.
 - Search is not debounced. No component tests; list error recovery is covered in the browser test.
+
+## AI assistance
+
+GitHub Copilot was used to assist with implementation, UI refinement, debugging, test setup, and documentation. All implementation decisions and generated code were reviewed and validated by the developer.

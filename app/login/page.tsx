@@ -108,6 +108,7 @@ export default function Login() {
               Password
               <div className="relative mt-2">
                 <input
+                  aria-label="Password"
                   name="password"
                   type={showPassword ? "text" : "password"}
                   required
@@ -117,7 +118,7 @@ export default function Login() {
                 />
                 <button
                   type="button"
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? "Conceal text" : "Reveal text"}
                   onClick={() => setShowPassword((value) => !value)}
                   className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                 >
