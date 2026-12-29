@@ -1,13 +1,35 @@
 "use client";
 import { useState } from "react";
 import * as Select from "@radix-ui/react-select";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock3, Search, SlidersHorizontal, UserX } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Clock3,
+  Search,
+  SlidersHorizontal,
+  UserX,
+} from "lucide-react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type SortingState } from "@tanstack/react-table";
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+  type ColumnDef,
+  type SortingState,
+} from "@tanstack/react-table";
 import { api } from "../lib/client";
 import { STATUSES, type RequestPage, type ServiceRequest } from "../lib/types";
 
-const time = (v: unknown) => new Date(String(v)).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const time = (v: unknown) =>
+  new Date(String(v)).toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 const statusStyles: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700 ring-amber-600/10",
   accepted: "bg-indigo-50 text-indigo-700 ring-indigo-600/10",
@@ -18,24 +40,64 @@ const statusStyles: Record<string, string> = {
 const columns: ColumnDef<ServiceRequest>[] = [
   { accessorKey: "id", header: "Request" },
   { accessorKey: "customer", header: "Customer" },
-  { accessorKey: "providerId", header: "Provider", cell: (c) => c.getValue<string | null>() ?? "Unassigned" },
-  { accessorKey: "status", header: "Status", cell: (c) => <span className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${statusStyles[String(c.getValue())]}`}>{String(c.getValue())}</span> },
-  { accessorKey: "createdAt", header: "Created", cell: (c) => time(c.getValue()) },
-  { accessorKey: "updatedAt", header: "Last update", cell: (c) => time(c.getValue()) },
+  {
+    accessorKey: "providerId",
+    header: "Provider",
+    cell: (c) => c.getValue<string | null>() ?? "Unassigned",
+  },
+  {
+    accessorKey: "status",
+    header: "Status",
+    cell: (c) => (
+      <span
+        className={`inline-flex rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset capitalize ${statusStyles[String(c.getValue())]}`}
+      >
+        {String(c.getValue())}
+      </span>
+    ),
+  },
+  {
+    accessorKey: "createdAt",
+    header: "Created",
+    cell: (c) => time(c.getValue()),
+  },
+  {
+    accessorKey: "updatedAt",
+    header: "Last update",
+    cell: (c) => time(c.getValue()),
+  },
 ];
 
 export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
-  const [sorting, setSorting] = useState<SortingState>([{ id: "createdAt", desc: true }]);
-  const params = new URLSearchParams({ search, status, page: String(page), sort: sorting[0]?.id ?? "createdAt", dir: sorting[0]?.desc === false ? "asc" : "desc" }).toString();
+  const [sorting, setSorting] = useState<SortingState>([
+    { id: "createdAt", desc: true },
+  ]);
+  const params = new URLSearchParams({
+    search,
+    status,
+    page: String(page),
+    sort: sorting[0]?.id ?? "createdAt",
+    dir: sorting[0]?.desc === false ? "asc" : "desc",
+  }).toString();
   const { data, isPending, isError, refetch } = useQuery({
-    queryKey: ["requests", params], queryFn: () => api<RequestPage>(`/requests?${params}`), placeholderData: keepPreviousData,
+    queryKey: ["requests", params],
+    queryFn: () => api<RequestPage>(`/requests?${params}`),
+    placeholderData: keepPreviousData,
   });
   const table = useReactTable({
-    data: data?.items ?? [], columns, state: { sorting }, manualSorting: true, manualPagination: true,
-    onSortingChange: (next) => { setSorting(next); setPage(1); }, getCoreRowModel: getCoreRowModel(),
+    data: data?.items ?? [],
+    columns,
+    state: { sorting },
+    manualSorting: true,
+    manualPagination: true,
+    onSortingChange: (next) => {
+      setSorting(next);
+      setPage(1);
+    },
+    getCoreRowModel: getCoreRowModel(),
   });
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
@@ -51,9 +113,15 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm font-medium text-slate-500">Operations</p>
-          <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">Service requests</h2>
+          <h2 className="mt-1 text-xl font-semibold tracking-tight text-slate-950">
+            Service requests
+          </h2>
         </div>
-        {data && <p className="text-xs font-medium text-slate-400">{data.total} total requests</p>}
+        {data && (
+          <p className="text-xs font-medium text-slate-400">
+            {data.total} total requests
+          </p>
+        )}
       </div>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -61,12 +129,28 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
           const meta = cardMeta[s];
           const Icon = meta.icon;
           return (
-            <button type="button" key={s} onClick={() => { setStatus(status === s ? "" : s); setPage(1); }} className={`rounded-xl border p-4 text-left shadow-sm transition ${status === s ? "border-indigo-300 ring-2 ring-indigo-100" : "border-slate-200 bg-white hover:border-slate-300"}`}>
+            <button
+              type="button"
+              key={s}
+              onClick={() => {
+                setStatus(status === s ? "" : s);
+                setPage(1);
+              }}
+              className={`rounded-xl border p-4 text-left shadow-sm transition ${status === s ? "border-indigo-300 ring-2 ring-indigo-100" : "border-slate-200 bg-white hover:border-slate-300"}`}
+            >
               <div className="flex items-start justify-between">
-                <dt className="text-sm font-medium capitalize text-slate-500">{s}</dt>
-                <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${meta.tone}`}><Icon className="h-4 w-4" /></span>
+                <dt className="text-sm font-medium capitalize text-slate-500">
+                  {s}
+                </dt>
+                <span
+                  className={`flex h-8 w-8 items-center justify-center rounded-lg ${meta.tone}`}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
               </div>
-              <dd className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 tabular-nums">{data?.counts[s] ?? "–"}</dd>
+              <dd className="mt-4 text-3xl font-semibold tracking-tight text-slate-950 tabular-nums">
+                {data?.counts[s] ?? "–"}
+              </dd>
             </button>
           );
         })}
@@ -76,19 +160,55 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
         <div className="flex flex-col gap-3 border-b border-slate-100 p-3 sm:flex-row">
           <div className="relative grow">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-            <input aria-label="Search requests" placeholder="Search ID, customer or provider" className="field h-10 w-full pl-9" value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
+            <input
+              aria-label="Search requests"
+              placeholder="Search ID, customer or provider"
+              className="field h-10 w-full pl-9"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
           </div>
-          <Select.Root value={status} onValueChange={(value) => { setStatus(value === "all" ? "" : value); setPage(1); }}>
-            <Select.Trigger aria-label="Filter by status" className="field flex h-10 min-w-44 items-center justify-between px-3">
+          <Select.Root
+            value={status}
+            onValueChange={(value) => {
+              setStatus(value === "all" ? "" : value);
+              setPage(1);
+            }}
+          >
+            <Select.Trigger
+              aria-label="Filter by status"
+              className="field flex h-10 min-w-44 items-center justify-between px-3"
+            >
               <Select.Value placeholder="All statuses" />
-              <Select.Icon><ChevronDown className="h-4 w-4 text-slate-400" /></Select.Icon>
+              <Select.Icon>
+                <ChevronDown className="h-4 w-4 text-slate-400" />
+              </Select.Icon>
             </Select.Trigger>
             <Select.Portal>
-              <Select.Content position="popper" sideOffset={6} className="radix-content z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl shadow-slate-900/10">
+              <Select.Content
+                position="popper"
+                sideOffset={6}
+                className="radix-content z-50 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-lg border border-slate-200 bg-white p-1 shadow-xl shadow-slate-900/10"
+              >
                 <Select.Viewport>
-                  {[{ value: "all", label: "All statuses" }, ...STATUSES.map((value) => ({ value, label: value.charAt(0).toUpperCase() + value.slice(1) }))].map((item) => (
-                    <Select.Item key={item.value} value={item.value} className="relative flex cursor-default items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none data-[highlighted]:bg-slate-50">
-                      <Select.ItemIndicator className="absolute left-2"><Check className="h-4 w-4 text-indigo-600" /></Select.ItemIndicator>
+                  {[
+                    { value: "all", label: "All statuses" },
+                    ...STATUSES.map((value) => ({
+                      value,
+                      label: value.charAt(0).toUpperCase() + value.slice(1),
+                    })),
+                  ].map((item) => (
+                    <Select.Item
+                      key={item.value}
+                      value={item.value}
+                      className="relative flex cursor-default items-center rounded-md py-2 pl-8 pr-3 text-sm capitalize outline-none data-[highlighted]:bg-slate-50"
+                    >
+                      <Select.ItemIndicator className="absolute left-2">
+                        <Check className="h-4 w-4 text-indigo-600" />
+                      </Select.ItemIndicator>
                       <Select.ItemText>{item.label}</Select.ItemText>
                     </Select.Item>
                   ))}
@@ -98,38 +218,122 @@ export default function Requests({ onOpen }: { onOpen: (id: string) => void }) {
           </Select.Root>
         </div>
 
-        {isError && <div role="alert" className="m-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Requests could not be loaded. <button className="btn ml-2" onClick={() => refetch()}>Retry</button></div>}
-        {isPending && <div className="space-y-3 p-4"><div className="h-8 animate-pulse rounded bg-slate-100" /><div className="h-12 animate-pulse rounded bg-slate-50" /><div className="h-12 animate-pulse rounded bg-slate-50" /></div>}
+        {isError && (
+          <div
+            role="alert"
+            className="m-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+          >
+            Requests could not be loaded.{" "}
+            <button className="btn ml-2" onClick={() => refetch()}>
+              Retry
+            </button>
+          </div>
+        )}
+        {isPending && (
+          <div className="space-y-3 p-4">
+            <div className="h-8 animate-pulse rounded bg-slate-100" />
+            <div className="h-12 animate-pulse rounded bg-slate-50" />
+            <div className="h-12 animate-pulse rounded bg-slate-50" />
+          </div>
+        )}
 
         {data && (
           <>
             <div className="overflow-x-auto">
               <table className="w-full whitespace-nowrap text-left text-sm">
-                <thead><tr className="border-b border-slate-100 bg-slate-50/60">{table.getHeaderGroups()[0].headers.map((h) => (
-                  <th key={h.id} className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400" aria-sort={h.column.getIsSorted() === "asc" ? "ascending" : h.column.getIsSorted() === "desc" ? "descending" : "none"}>
-                    <button className="inline-flex items-center gap-1" onClick={h.column.getToggleSortingHandler()}>
-                      {flexRender(h.column.columnDef.header, h.getContext())}
-                      {h.column.getIsSorted() === "asc" && <ChevronUp className="h-3 w-3" />}
-                      {h.column.getIsSorted() === "desc" && <ChevronDown className="h-3 w-3" />}
-                    </button>
-                  </th>
-                ))}</tr></thead>
-                <tbody>{table.getRowModel().rows.map((row) => (
-                  <tr key={row.id} className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70">{row.getVisibleCells().map((c) => (
-                    <td key={c.id} className="px-4 py-3.5 text-slate-600">
-                      {c.column.id === "id" ? <button className="font-semibold text-indigo-600 hover:text-indigo-800" onClick={() => onOpen(row.original.id)}>{row.original.id}</button> : flexRender(c.column.columnDef.cell, c.getContext())}
-                    </td>
-                  ))}</tr>
-                ))}</tbody>
+                <thead>
+                  <tr className="border-b border-slate-100 bg-slate-50/60">
+                    {table.getHeaderGroups()[0].headers.map((h) => (
+                      <th
+                        key={h.id}
+                        className="px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400"
+                        aria-sort={
+                          h.column.getIsSorted() === "asc"
+                            ? "ascending"
+                            : h.column.getIsSorted() === "desc"
+                              ? "descending"
+                              : "none"
+                        }
+                      >
+                        <button
+                          className="inline-flex items-center gap-1"
+                          onClick={h.column.getToggleSortingHandler()}
+                        >
+                          {flexRender(
+                            h.column.columnDef.header,
+                            h.getContext(),
+                          )}
+                          {h.column.getIsSorted() === "asc" && (
+                            <ChevronUp className="h-3 w-3" />
+                          )}
+                          {h.column.getIsSorted() === "desc" && (
+                            <ChevronDown className="h-3 w-3" />
+                          )}
+                        </button>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.getRowModel().rows.map((row) => (
+                    <tr
+                      key={row.id}
+                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"
+                    >
+                      {row.getVisibleCells().map((c) => (
+                        <td key={c.id} className="px-4 py-3.5 text-slate-600">
+                          {c.column.id === "id" ? (
+                            <button
+                              className="font-semibold text-indigo-600 hover:text-indigo-800"
+                              onClick={() => onOpen(row.original.id)}
+                            >
+                              {row.original.id}
+                            </button>
+                          ) : (
+                            flexRender(c.column.columnDef.cell, c.getContext())
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
               </table>
             </div>
-            {!data.items.length && <div className="px-6 py-12 text-center"><p className="text-sm font-medium text-slate-700">No requests found</p><p className="mt-1 text-xs text-slate-400">Try clearing the search or status filter.</p></div>}
+            {!data.items.length && (
+              <div className="px-6 py-12 text-center">
+                <p className="text-sm font-medium text-slate-700">
+                  No requests found
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  Try clearing the search or status filter.
+                </p>
+              </div>
+            )}
 
-            <nav aria-label="Pagination" className="flex items-center justify-between border-t border-slate-100 px-4 py-3">
-              <p className="text-xs text-slate-400">Page {data.page} of {pages}</p>
+            <nav
+              aria-label="Pagination"
+              className="flex items-center justify-between border-t border-slate-100 px-4 py-3"
+            >
+              <p className="text-xs text-slate-400">
+                Page {data.page} of {pages}
+              </p>
               <div className="flex gap-2">
-                <button aria-label="Previous page" className="icon-btn border border-slate-200" disabled={page <= 1} onClick={() => setPage((data.page ?? page) - 1)}><ChevronLeft className="h-4 w-4" /></button>
-                <button aria-label="Next page" className="icon-btn border border-slate-200" disabled={(data.page ?? 1) >= pages} onClick={() => setPage((data.page ?? page) + 1)}><ChevronRight className="h-4 w-4" /></button>
+                <button
+                  aria-label="Previous page"
+                  className="icon-btn border border-slate-200"
+                  disabled={page <= 1}
+                  onClick={() => setPage((data.page ?? page) - 1)}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  aria-label="Next page"
+                  className="icon-btn border border-slate-200"
+                  disabled={(data.page ?? 1) >= pages}
+                  onClick={() => setPage((data.page ?? page) + 1)}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
             </nav>
           </>

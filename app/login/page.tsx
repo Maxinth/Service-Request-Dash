@@ -9,7 +9,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
 
   useEffect(() => {
-    if (location.search.includes("expired")) setError("Your session ended. Sign in again.");
+    if (location.search.includes("expired"))
+      setError("Your session ended. Sign in again.");
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -20,8 +21,12 @@ export default function Login() {
       await api("/auth/login", {
         method: "POST",
         body: JSON.stringify({
-          email: (e.currentTarget.elements.namedItem("email") as HTMLInputElement).value,
-          password: (e.currentTarget.elements.namedItem("password") as HTMLInputElement).value,
+          email: (
+            e.currentTarget.elements.namedItem("email") as HTMLInputElement
+          ).value,
+          password: (
+            e.currentTarget.elements.namedItem("password") as HTMLInputElement
+          ).value,
         }),
       });
       location.assign("/");
@@ -40,7 +45,9 @@ export default function Login() {
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 shadow-lg shadow-indigo-950/40">
             <Activity className="h-5 w-5" />
           </div>
-          <span className="text-lg font-semibold tracking-tight">Relay Operations</span>
+          <span className="text-lg font-semibold tracking-tight">
+            Relay Operations
+          </span>
         </div>
 
         <div className="relative max-w-xl">
@@ -52,7 +59,8 @@ export default function Login() {
             Keep every service move on track.
           </h1>
           <p className="mt-5 max-w-md text-base leading-7 text-slate-400">
-            Coordinate requests, providers, and live field activity from one focused workspace.
+            Coordinate requests, providers, and live field activity from one
+            focused workspace.
           </p>
         </div>
 
@@ -68,13 +76,19 @@ export default function Login() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-white">
               <Activity className="h-5 w-5" />
             </div>
-            <span className="font-semibold text-slate-950">Relay Operations</span>
+            <span className="font-semibold text-slate-950">
+              Relay Operations
+            </span>
           </div>
 
           <div>
             <p className="text-sm font-medium text-indigo-600">Welcome back</p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Sign in to your account</h2>
-            <p className="mt-2 text-sm text-slate-500">Enter your credentials to open the operations dashboard.</p>
+            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
+              Sign in to your account
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Enter your credentials to open the operations dashboard.
+            </p>
           </div>
 
           <form onSubmit={submit} className="mt-8 space-y-5">
@@ -107,22 +121,38 @@ export default function Login() {
                   onClick={() => setShowPassword((value) => !value)}
                   className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
             </label>
 
             {error && (
-              <div role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+              <div
+                role="alert"
+                className="rounded-lg border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+              >
                 {error}
               </div>
             )}
 
-            <button type="submit" disabled={busy} className="primary-btn h-11 w-full">
+            <button
+              type="submit"
+              disabled={busy}
+              className="primary-btn h-11 w-full"
+            >
               {busy ? (
-                <><span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> Signing in…</>
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />{" "}
+                  Signing in…
+                </>
               ) : (
-                <>Sign in <ArrowRight className="h-4 w-4" /></>
+                <>
+                  Sign in <ArrowRight className="h-4 w-4" />
+                </>
               )}
             </button>
           </form>
